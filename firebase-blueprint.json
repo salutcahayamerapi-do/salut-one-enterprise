@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Master Enterprise Student Record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nama": { "type": "string" },
+        "email": { "type": "string" },
+        "telepon": { "type": "string" },
+        "fakultas": { "type": "string" },
+        "prodi": { "type": "string" },
+        "semester": { "type": "number" }
+      },
+      "required": ["id", "nama"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Application Configuration Settings",
+      "type": "object"
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of all student profiles at SALUT"
+    },
+    "/users/{userId}": {
+      "description": "User accounts"
+    },
+    "/operators/{operatorId}": {
+      "description": "Operator records"
+    },
+    "/finance/{financeId}": {
+      "description": "Finance records"
+    },
+    "/billings/{billingId}": {
+      "description": "Billing invoices"
+    },
+    "/payments/{paymentId}": {
+      "description": "Payment records"
+    },
+    "/receipts/{receiptId}": {
+      "description": "Receipt records"
+    },
+    "/modules/{moduleId}": {
+      "description": "Module records"
+    },
+    "/tutorials/{tutorialId}": {
+      "description": "Tutorial class records"
+    },
+    "/announcements/{announcementId}": {
+      "description": "System announcements"
+    },
+    "/academic_calendar/{calendarId}": {
+      "description": "Academic calendar records"
+    },
+    "/notifications/{notificationId}": {
+      "description": "System notifications"
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "App settings"
+    },
+    "/audit_logs/{logId}": {
+      "description": "ERP audit logs"
+    },
+    "/student_documents/{documentId}": {
+      "description": "Student documents"
+    },
+    "/student_cards/{cardId}": {
+      "description": "Student digital cards"
+    },
+    "/student_activities/{activityId}": {
+      "description": "Student activity records"
+    }
+  }
+}

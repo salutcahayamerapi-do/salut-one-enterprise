@@ -1,0 +1,6 @@
+{
+  "name": "SALUT One Cahaya Merapi",
+  "description": "Smart Administration, Student Services, and Academic Management platform for SALUT Cahaya Merapi Universitas Terbuka Yogyakarta.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

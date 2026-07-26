@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  
+  --color-primary: #173F9E;
+  --color-secondary: #FFC72C;
+  --color-accent: #4F46E5;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-ut-bg: #F4F7FC;
+  --color-ut-card: #FFFFFF;
+  --color-ut-text: #1F2937;
+  --color-ut-text-secondary: #6B7280;
+  --color-ut-border: #E5EAF3;
+  --color-ut-sidebar: #173F9E;
+  --color-ut-sidebar-hover: rgba(255, 255, 255, 0.1);
+}
+
+/* Custom global background with subtle geometric grid & soft lighting shapes */
+body {
+  background-color: #F4F7FC;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(23, 63, 158, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255, 199, 44, 0.04) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.03) 0%, transparent 50%),
+    linear-gradient(to right, rgba(229, 234, 243, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 234, 243, 0.4) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: #1F2937;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  min-height: 100vh;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 234, 243, 0.8);
+}
+
+.glass-header {
+  background: linear-gradient(135deg, #173F9E 0%, #304FFE 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Custom Button Styles (Radius 14px, smooth transitions) */
+.btn-enterprise {
+  border-radius: 14px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(23, 63, 158, 0.15);
+}
+.btn-enterprise:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(23, 63, 158, 0.3);
+}
+.btn-enterprise:active {
+  transform: translateY(1px);
+}
+
+/* Enterprise Card Styles (Radius 22px, modern soft shadow) */
+.card-enterprise {
+  border-radius: 22px;
+  background-color: #FFFFFF;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #E5EAF3;
+  padding: 24px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-enterprise:hover, .card-enterprise-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(23, 63, 158, 0.12);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #173F9E;
+}
+
+/* Slide in animation */
+@keyframes slideIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Custom UT-branded Input, Select, Textarea styling (Radius 14px, Focus UT Blue) */
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5EAF3 !important;
+  border-radius: 14px !important;
+  outline: none !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 500;
+  color: #1F2937;
+}
+input::placeholder, textarea::placeholder {
+  color: #9CA3AF !important;
+}
+input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="number"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+  border-color: #173F9E !important;
+  box-shadow: 0 0 0 4px rgba(23, 63, 158, 0.15) !important;
+}
+
+/* Custom UT-branded Tables (Sticky Header, Blue Gradient, Light Blue Row Hover) */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+thead tr {
+  background: linear-gradient(135deg, #173F9E 0%, #304FFE 100%) !important;
+  color: #FFFFFF !important;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+thead th {
+  font-weight: 700 !important;
+  border-bottom: 2px solid #E5EAF3 !important;
+  color: #FFFFFF !important;
+  padding: 14px 16px;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+thead th:first-child {
+  border-top-left-radius: 14px;
+}
+thead th:last-child {
+  border-top-right-radius: 14px;
+}
+tbody tr {
+  border-bottom: 1px solid #E5EAF3 !important;
+  transition: background-color 0.2s ease;
+}
+tbody tr:nth-child(even) {
+  background-color: #F8FAFC !important;
+}
+tbody tr:hover {
+  background-color: #F0F5FF !important;
+}
+
+/* Status Badges - Pill-shaped */
+.badge-pill {
+  display: inline-flex;
+  items-center: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+.badge-lunas {
+  background-color: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+.badge-belum-bayar {
+  background-color: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+.badge-proses {
+  background-color: #EFF6FF;
+  color: #1E40AF;
+  border: 1px solid #BFDBFE;
+}
+.badge-menunggu {
+  background-color: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+/* Custom Buttons Utility */
+.btn-primary {
+  background: linear-gradient(135deg, #173F9E 0%, #304FFE 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 14px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(23, 63, 158, 0.25);
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 25px rgba(23, 63, 158, 0.4) !important;
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #173F9E !important;
+  color: #173F9E !important;
+  border-radius: 14px !important;
+  transition: all 0.25s ease !important;
+  font-weight: 700;
+}
+.btn-secondary:hover {
+  background-color: #F0F5FF !important;
+  transform: translateY(-1px);
+}
+.btn-success {
+  background-color: #10B981 !important;
+  color: #FFFFFF !important;
+  border-radius: 14px !important;
+  transition: all 0.25s ease !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+.btn-success:hover {
+  background-color: #059669 !important;
+  transform: translateY(-1px);
+}
+.btn-danger {
+  background-color: #EF4444 !important;
+  color: #FFFFFF !important;
+  border-radius: 14px !important;
+  transition: all 0.25s ease !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+}
+.btn-danger:hover {
+  background-color: #DC2626 !important;
+  transform: translateY(-1px);
+}
+
+/* Academic and Semester Selectors */
+.academic-year-select,
+.semester-select {
+  min-width: 170px;
+  height: 42px;
+  background: #FFFFFF !important;
+  color: #1F2937 !important;
+  border: 1px solid #E5EAF3 !important;
+  border-radius: 14px !important;
+  padding: 0 14px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  box-shadow: 0 4px 12px rgba(23, 63, 158, 0.08) !important;
+}
+
+.semester-select {
+  min-width: 140px !important;
+}
+
+.academic-year-select:focus,
+.semester-select:focus {
+  border: 1.5px solid #173F9E !important;
+  outline: none !important;
+  box-shadow: 0 0 0 4px rgba(23, 63, 158, 0.15) !important;
+}
+
